@@ -9,7 +9,7 @@
 #import <sys/sysctl.h>
 #import <sys/stat.h>
 #import <spawn.h>
-#import <os/unfair_lock.h>
+
 #import <CommonCrypto/CommonDigest.h>
 
 #ifndef P_TRACED
