@@ -43,9 +43,7 @@ $(TWEAK_NAME)_FRAMEWORKS += UIKit Foundation SystemConfiguration SafariServices 
 
 $(TWEAK_NAME)_LDFLAGS += SatooScan/SATOO
 
-# PAC support for arm64e
-ifeq ($(findstring arm64e,$(ARCHS)),arm64e)
-	$(TWEAK_NAME)_CCFLAGS += -mbranch-protection=standard -msign-return-address=all -mpacbti
-endif
+# PAC support for arm64e only (per-arch flags)
+$(TWEAK_NAME)_arm64e_CCFLAGS += -mbranch-protection=standard -msign-return-address=all -mpacbti
 
 include $(THEOS)/makefiles/tweak.mk
