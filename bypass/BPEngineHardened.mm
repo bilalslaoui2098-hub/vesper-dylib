@@ -1,4 +1,3 @@
-// BPEngineHardened.m
 #import "BPEngineHardened.h"
 #import "BPPACBypass.h"
 #import <mach/vm_prot.h>
@@ -31,8 +30,8 @@ static BOOL bpIsReadable(uint64_t addr) {
 /// Parse "AA BB ?? CC" signature into byte array + mask
 static BOOL parseSignature(const char *sig, uint8_t **outBytes, char **outMask, size_t *outLen) {
     size_t cap = strlen(sig) / 3 + 2;
-    uint8_t *bytes = malloc(cap);
-    char *mask = malloc(cap);
+    uint8_t *bytes = (uint8_t *)malloc(cap);
+    char *mask = (char *)malloc(cap);
     size_t len = 0;
 
     const char *p = sig;
@@ -110,7 +109,8 @@ static uint32_t crc32c(uint32_t crc, const void *buf, size_t len) {
 }
 
 - (uint64_t)mainImageBase {
-    pthread_once(&_once, ^{
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
         NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
         for (uint32_t i = 0; i < _dyld_image_count(); i++) {
             const char *name = _dyld_get_image_name(i);
@@ -326,7 +326,8 @@ static int bp_interpose_task_for_pid(mach_port_name_t target, int pid, mach_port
 }
 
 static int bp_interpose_proc_pidinfo(int pid, int flavor, uint64_t arg, void *buffer, int buffersize) {
-    if (pid == getpid() && (flavor == PROC_PIDLISTFDS || flavor == PROC_PIDLISTFDINFO)) return 0;
+    // iOS doesn't have PROC_PIDLISTFDS/PROC_PIDLISTFDINFO - use PROC_PIDTASKINFO instead
+    if (pid == getpid() && (flavor == 0x40000001 || flavor == 0x40000002 || flavor == PROC_PIDTASKINFO)) return 0;
     return ((int(*)(int,int,uint64_t,void*,int))interpose_orig_proc_pidinfo)(pid, flavor, arg, buffer, buffersize);
 }
 
