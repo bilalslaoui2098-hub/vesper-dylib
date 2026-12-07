@@ -1,8 +1,9 @@
-// BPBypassCoordinator.h — C++ coordinator interface (pure C++ / extern C)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include <cstdio>
+#include <sys/stat.h>
 
 // Resolve VA via pattern signature
 extern "C" uint64_t bp_resolve_va(const char *signature);
@@ -31,14 +32,27 @@ extern "C" bool bp_pac_enforced_status();
 extern "C" uint64_t bp_main_image_base();
 extern "C" uint32_t bp_text_crc32();
 
-// C-level hooks (Mach only, no fishhook)
+// C-level hooks
 extern "C" int bp_ptrace(int request, int pid, int addr, int data);
-extern "C" int bp_sysctl(int *name, int namelen, void *oldp, int *oldlenp, void *newp, int newlen);
+extern "C" int bp_sysctl(
+    int *name,
+    int namelen,
+    void *oldp,
+    int *oldlenp,
+    void *newp,
+    int newlen
+);
 extern "C" int bp_fork();
 extern "C" int bp_task_for_pid(int target, int pid);
-extern "C" int bp_proc_pidinfo(int pid, int flavor, uint64_t arg, void *buffer, int buffersize);
+extern "C" int bp_proc_pidinfo(
+    int pid,
+    int flavor,
+    uint64_t arg,
+    void *buffer,
+    int buffersize
+);
 
-// File redirect (no ObjC)
+// File redirect
 extern "C" int bp_redirect_open(const char *path, int oflag, ...);
 extern "C" FILE *bp_redirect_fopen(const char *path, const char *mode);
 extern "C" int bp_redirect_stat(const char *path, struct stat *buf);
