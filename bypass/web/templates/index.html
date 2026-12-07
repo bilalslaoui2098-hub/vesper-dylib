@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA Resigner — App Store Appearance</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+        header { text-align: center; margin-bottom: 3rem; }
+        h1 { font-size: 2.5rem; font-weight: 700; margin: 0 0 0.5rem; background: linear-gradient(135deg, #58a6ff, #a371f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #8b949e; font-size: 1.1rem; }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .card h2 { font-size: 1.25rem; margin: 0 0 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .card h2::before { content: ''; width: 4px; height: 20px; background: #58a6ff; border-radius: 2px; }
+
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #e6edf3; }
+        label .optional { color: #8b949e; font-weight: 400; font-size: 0.875rem; }
+        input[type="file"], input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #e6edf3;
+            font-size: 0.9375rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        input[type="file"] { padding: 0.5rem; }
+        input:focus { outline: none; border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15); }
+        input::placeholder { color: #484f58; }
+        .help-text { font-size: 0.8125rem; color: #8b949e; margin-top: 0.375rem; }
+
+        .file-drop {
+            border: 2px dashed #30363d;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .file-drop:hover, .file-drop.dragover { border-color: #58a6ff; background: rgba(88, 166, 255, 0.05); }
+        .file-drop.has-file { border-color: #3fb950; background: rgba(63, 185, 80, 0.05); }
+        .file-drop input { display: none; }
+        .file-name { margin-top: 0.5rem; font-size: 0.875rem; color: #8b949e; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-primary { background: #238636; color: white; }
+        .btn-primary:hover:not(:disabled) { background: #2ea043; }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary { background: #21262d; color: #e6edf3; border: 1px solid #30363d; }
+        .btn-secondary:hover { background: #30363d; }
+
+        .progress-section { display: none; }
+        .progress-section.active { display: block; }
+        .progress-bar { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; margin-bottom: 0.75rem; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #58a6ff, #a371f7); border-radius: 4px; width: 0%; transition: width 0.3s ease; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 0.875rem; color: #8b949e; }
+        .status-message { font-size: 0.9375rem; color: #e6edf3; min-height: 1.5rem; }
+
+        .result-section { display: none; }
+        .result-section.active { display: block; }
+        .result-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1.5rem; }
+        .result-success { border-color: #3fb950; }
+        .result-error { border-color: #f85149; }
+        .result-title { font-size: 1.125rem; font-weight: 600; margin: 0 0 1rem; }
+        .result-title.success { color: #3fb950; }
+        .result-title.error { color: #f85149; }
+        .result-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .result-info-item { background: #0d1117; padding: 1rem; border-radius: 8px; border: 1px solid #30363d; }
+        .result-info-label { font-size: 0.75rem; text-transform: uppercase; color: #8b949e; letter-spacing: 0.05em; }
+        .result-info-value { font-family: 'SF Mono', monospace; font-size: 0.875rem; color: #e6edf3; word-break: break-all; }
+        .result-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .cert-list { display: none; }
+        .cert-list.active { display: block; }
+        .cert-item { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; cursor: pointer; transition: border-color 0.15s; }
+        .cert-item:hover { border-color: #58a6ff; }
+        .cert-item.selected { border-color: #58a6ff; background: rgba(88, 166, 255, 0.1); }
+
+        .tabs { display: flex; border-bottom: 1px solid #30363d; margin-bottom: 1.5rem; }
+        .tab { padding: 0.75rem 1.25rem; cursor: pointer; color: #8b949e; border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500; transition: color 0.15s; }
+        .tab.active { color: #58a6ff; border-bottom-color: #58a6ff; }
+        .tab:hover:not(.active) { color: #e6edf3; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        .error-toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: #f85149; color: white; padding: 1rem 1.5rem;
+            border-radius: 8px; box-shadow: 0 8px 24px rgba(248, 81, 73, 0.3);
+            animation: slideIn 0.3s; z-index: 1000;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+        .footer { text-align: center; margin-top: 3rem; color: #484f58; font-size: 0.8125rem; }
+        .footer a { color: #58a6ff; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .card { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IPA Resigner</h1>
+            <p class="subtitle">Inject bypass dylib & resign for App Store appearance</p>
+        </header>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" data-tab="resign">Resign IPA</button>
+            <button class="tab" role="tab" data-tab="certs">Certificates</button>
+            <button class="tab" role="tab" data-tab="help">Help</button>
+        </div>
+
+        <!-- Resign Tab -->
+        <div class="tab-panel active" role="tabpanel" id="tab-resign">
+            <form id="resign-form" enctype="multipart/form-data">
+                <div class="card">
+                    <h2>Required Files</h2>
+
+                    <div class="form-group">
+                        <label>Game IPA <span class="optional">(required)</span></label>
+                        <div class="file-drop" id="drop-ipa">
+                            <input type="file" name="ipa" accept=".ipa" id="file-ipa" required>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#8b949e;margin-bottom:0.5rem;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"/>
+                            </svg>
+                            <p>Drag & drop or click to select .ipa</p>
+                            <p class="file-name" id="name-ipa">No file selected</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Provisioning Profile <span class="optional">(required)</span></label>
+                        <div class="file-drop" id="drop-profile">
+                            <input type="file" name="profile" accept=".mobileprovision" id="file-profile" required>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#8b949e;margin-bottom:0.5rem;">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                            <p>Drag & drop or click to select .mobileprovision</p>
+                            <p class="file-name" id="name-profile">No file selected</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bypass Dylib <span class="optional">(optional)</span></label>
+                        <div class="file-drop" id="drop-dylib">
+                            <input type="file" name="dylib" accept=".dylib,.so" id="file-dylib">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#8b949e;margin-bottom:0.5rem;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"/>
+                            </svg>
+                            <p>Drag & drop or click to select .dylib (arm64e recommended)</p>
+                            <p class="file-name" id="name-dylib">No file selected (will resign only)</p>
+                        </div>
+                        <p class="help-text">Built with <code>./build_bypass.sh Release arm64e</code></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Signing Certificate</h2>
+
+                    <div class="form-group">
+                        <label>Certificate Source</label>
+                        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+                            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                                <input type="radio" name="cert_source" value="keychain" checked> From Keychain
+                            </label>
+                            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                                <input type="radio" name="cert_source" value="file"> Upload .p12
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="cert-keychain" class="form-group">
+                        <label>Certificate Name</label>
+                        <div style="position:relative;">
+                            <input type="text" name="cert_name" id="cert-name-input" placeholder="Apple Distribution: Team Name (ABC123)" autocomplete="off">
+                            <button type="button" class="btn btn-secondary" id="load-certs" style="position:absolute;right:0.5rem;top:calc(100% - 2.5rem);padding:0.5rem 1rem;font-size:0.8125rem;">Load from Keychain</button>
+                        </div>
+                        <div class="cert-list" id="cert-list"></div>
+                        <p class="help-text">Must be in login keychain. Distribution cert recommended for App Store appearance.</p>
+                    </div>
+
+                    <div id="cert-file" class="form-group" style="display:none;">
+                        <label>.p12 Certificate File</label>
+                        <div class="file-drop" id="drop-cert">
+                            <input type="file" name="cert" accept=".p12,.cer,.pem" id="file-cert">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#8b949e;margin-bottom:0.5rem;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"/>
+                            </svg>
+                            <p>Drag & drop or click to select .p12</p>
+                            <p class="file-name" id="name-cert">No file selected</p>
+                        </div>
+                        <div class="form-group" style="margin-top:1rem;">
+                            <label>.p12 Password <span class="optional">(if encrypted)</span></label>
+                            <input type="password" name="cert_password" placeholder="Leave empty if no password">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Options</h2>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
+                        <div class="form-group">
+                            <label>Output Filename <span class="optional">(optional)</span></label>
+                            <input type="text" name="output_name" placeholder="Game_Resigned.ipa">
+                            <p class="help-text">Defaults to original_name_resigned.ipa</p>
+                        </div>
+                        <div class="form-group" style="align-items:flex-end;">
+                            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;margin-bottom:0;">
+                                <input type="checkbox" name="force_bundle" value="true">
+                                Force bundle ID mismatch
+                            </label>
+                            <p class="help-text">Allow resigning if profile bundle ID differs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.125rem;padding:1rem;" id="submit-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="15" x2="15" y2="15"/>
+                    </svg>
+                    Resign IPA
+                </button>
+            </form>
+        </div>
+
+        <!-- Certificates Tab -->
+        <div class="tab-panel" role="tabpanel" id="tab-certs">
+            <div class="card">
+                <h2>Available Certificates in Keychain</h2>
+                <button class="btn btn-secondary" id="refresh-certs" style="margin-bottom:1rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                    </svg>
+                    Refresh
+                </button>
+                <div id="certs-container" style="color:#8b949e;">Click Refresh to load certificates</div>
+            </div>
+        </div>
+
+        <!-- Help Tab -->
+        <div class="tab-panel" role="tabpanel" id="tab-help">
+            <div class="card">
+                <h2>Quick Start</h2>
+                <ol style="padding-left:1.25rem;color:#c9d1d9;line-height:2;">
+                    <li>Get an <strong>Apple Distribution certificate</strong> in your keychain</li>
+                    <li>Create/download a <strong>Distribution provisioning profile</strong> matching the game's Bundle ID</li>
+                    <li>Build the bypass dylib: <code>cd bypass && ./build_bypass.sh Release arm64e</code></li>
+                    <li>Upload IPA, profile, dylib (optional), and select certificate</li>
+                    <li>Click <strong>Resign IPA</strong> and download when done</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h2>Requirements</h2>
+                <ul style="padding-left:1.25rem;color:#c9d1d9;line-height:2;">
+                    <li>macOS with Xcode Command Line Tools</li>
+                    <li>Apple Developer account (Distribution cert)</li>
+                    <li>Provisioning profile matching game Bundle ID</li>
+                    <li><code>pip3 install lief</code> for dylib injection</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>What It Does</h2>
+                <ul style="padding-left:1.25rem;color:#c9d1d9;line-height:2;">
+                    <li>Injects bypass dylib into <code>Frameworks/</code></li>
+                    <li>Adds <code>LC_LOAD_DYLIB</code> + <code>@rpath</code></li>
+                    <li>Re-signs inside-out (frameworks → binary → app)</li>
+                    <li>Embeds your Distribution cert + profile</li>
+                    <li>Sets <code>get-task-allow: false</code>, <code>aps-environment: production</code></li>
+                    <li>Adds fake App Store receipt</li>
+                    <li>Output IPA installs via AltStore/Sideloadly — appears as App Store app</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section" id="progress-section">
+            <div class="card">
+                <h2>Processing</h2>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="progress-text">
+                    <span id="progress-pct">0%</span>
+                    <span id="progress-msg">Starting...</span>
+                </div>
+                <div class="status-message" id="status-msg"></div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section" id="result-section">
+            <div class="result-card" id="result-card">
+                <h3 class="result-title" id="result-title">Result</h3>
+                <div class="result-info" id="result-info"></div>
+                <div class="result-actions">
+                    <a id="download-btn" class="btn btn-primary" href="#" download>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        Download IPA
+                    </a>
+                    <button class="btn btn-secondary" id="reset-btn">Resign Another</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Built for <a href="https://github.com/your-repo">vesper-dylib</a> — Personal use only. Do not distribute resigned IPAs.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // File drop zones
+        ['ipa', 'profile', 'dylib', 'cert'].forEach(type => {
+            const drop = document.getElementById(`drop-${type}`);
+            const input = document.getElementById(`file-${type}`);
+            const nameEl = document.getElementById(`name-${type}`);
+
+            ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => {
+                ev.preventDefault(); drop.classList.add('dragover');
+            }));
+            ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => {
+                ev.preventDefault(); drop.classList.remove('dragover');
+            }));
+            drop.addEventListener('drop', ev => {
+                const file = ev.dataTransfer.files[0];
+                if (file) { input.files = ev.dataTransfer.files; updateFileName(type, file.name); }
+            });
+            input.addEventListener('change', () => {
+                if (input.files[0]) updateFileName(type, input.files[0].name);
+            });
+
+            function updateFileName(type, name) {
+                nameEl.textContent = name;
+                drop.classList.add('has-file');
+            }
+        });
+
+        // Certificate source radio
+        document.querySelectorAll('input[name="cert_source"]').forEach(r => {
+            r.addEventListener('change', () => {
+                document.getElementById('cert-keychain').style.display = r.value === 'keychain' ? 'block' : 'none';
+                document.getElementById('cert-file').style.display = r.value === 'file' ? 'block' : 'none';
+            });
+        });
+
+        // Load certificates from keychain
+        async function loadCerts(intoSelect = false) {
+            try {
+                const res = await fetch('/certs');
+                const data = await res.json();
+                const container = document.getElementById('certs-container');
+                const list = document.getElementById('cert-list');
+                const input = document.getElementById('cert-name-input');
+
+                if (intoSelect) {
+                    list.innerHTML = '';
+                    data.certificates.forEach(cert => {
+                        const item = document.createElement('div');
+                        item.className = 'cert-item';
+                        item.textContent = cert;
+                        item.addEventListener('click', () => {
+                            document.querySelectorAll('.cert-item').forEach(i => i.classList.remove('selected'));
+                            item.classList.add('selected');
+                            input.value = cert;
+                        });
+                        list.appendChild(item);
+                    });
+                    list.classList.add('active');
+                } else {
+                    if (data.certificates.length === 0) {
+                        container.innerHTML = '<p style="color:#f85149;">No Apple Distribution/Development certificates found in keychain.</p>';
+                    } else {
+                        container.innerHTML = '<ul style="padding-left:1.25rem;">' +
+                            data.certificates.map(c => `<li><code>${c}</code></li>`).join('') + '</ul>';
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        document.getElementById('load-certs').addEventListener('click', () => loadCerts(true));
+        document.getElementById('refresh-certs').addEventListener('click', () => loadCerts(false));
+
+        // Form submission
+        document.getElementById('resign-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+
+            // Show progress
+            document.getElementById('progress-section').classList.add('active');
+            document.getElementById('result-section').classList.remove('active');
+            form.style.display = 'none';
+
+            const formData = new FormData(form);
+            const certSource = formData.get('cert_source');
+            if (certSource === 'keychain') {
+                const certName = document.getElementById('cert-name-input').value.trim();
+                if (!certName) {
+                    showError('Please select or enter a certificate name');
+                    resetForm();
+                    return;
+                }
+            }
+
+            try {
+                const res = await fetch('/upload', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Upload failed');
+
+                pollStatus(data.job_id);
+            } catch (err) {
+                showError(err.message);
+                resetForm();
+            }
+        });
+
+        async function pollStatus(jobId) {
+            try {
+                const res = await fetch(`/status/${jobId}`);
+                const job = await res.json();
+
+                document.getElementById('progress-fill').style.width = `${job.progress}%`;
+                document.getElementById('progress-pct').textContent = `${job.progress}%`;
+                document.getElementById('status-msg').textContent = job.message;
+
+                if (job.status === 'running' || job.status === 'pending') {
+                    setTimeout(() => pollStatus(jobId), 2000);
+                } else if (job.status === 'done') {
+                    showResult(job.result);
+                } else if (job.status === 'error') {
+                    showError(job.error || job.message);
+                    resetForm();
+                }
+            } catch (e) {
+                console.error(e);
+                setTimeout(() => pollStatus(jobId), 3000);
+            }
+        }
+
+        function showResult(result) {
+            document.getElementById('progress-section').classList.remove('active');
+            document.getElementById('result-section').classList.add('active');
+            document.getElementById('result-card').className = 'result-card result-success';
+            document.getElementById('result-title').className = 'result-title success';
+            document.getElementById('result-title').textContent = '✓ Resign Complete';
+            document.getElementById('result-info').innerHTML = `
+                <div class="result-info-item"><div class="result-info-label">Status</div><div class="result-info-value">Success</div></div>
+                <div class="result-info-item"><div class="result-info-label">Download</div><div class="result-info-value"><a href="${result.download}" style="color:#58a6ff;">Ready</a></div></div>
+            `;
+            document.getElementById('download-btn').href = result.download;
+        }
+
+        function showError(msg) {
+            document.getElementById('progress-section').classList.remove('active');
+            document.getElementById('result-section').classList.add('active');
+            document.getElementById('result-card').className = 'result-card result-error';
+            document.getElementById('result-title').className = 'result-title error';
+            document.getElementById('result-title').textContent = '✗ Error';
+            document.getElementById('result-info').innerHTML = `
+                <div class="result-info-item"><div class="result-info-label">Error</div><div class="result-info-value" style="color:#f85149;">${msg}</div></div>
+            `;
+            document.getElementById('download-btn').style.display = 'none';
+        }
+
+        function resetForm() {
+            document.getElementById('submit-btn').disabled = false;
+            document.getElementById('resign-form').style.display = 'block';
+            document.getElementById('progress-section').classList.remove('active');
+            document.getElementById('result-section').classList.remove('active');
+            document.getElementById('download-btn').style.display = 'inline-flex';
+        }
+
+        document.getElementById('reset-btn').addEventListener('click', resetForm);
+    </script>
+</body>
+</html>
