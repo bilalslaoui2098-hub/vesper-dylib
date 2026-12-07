@@ -165,7 +165,7 @@ struct Vars_t
     bool isAimFov = {};
     int AimHitbox = 0; // 0: Head, 1: Neck, 2: Body
     const char* aimHitboxes[3] = {" Cabeça", " Pescoço", " Corpo"};
-    const char* dir[4] = { " Automático", " Disparo", " Escopo", " Disparo + Escopo" };
+    const char* dir[4] = { " Automático", " Disparo", " Escopo", "Disparo + Escopo" };
     bool lines = {};
     bool Box = {};
     bool Outline = {};
@@ -689,8 +689,8 @@ void ProcessMasskill() {
 
     for (int i = 0; i < players->getNumValues(); i++) {
         void* enemy = players->getValues()[i];
-        if (!enemy || enemy == localPlayer) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
+        if (!enemy || enemy == localPlayer) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
 
         Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(enemy));
 
@@ -738,10 +738,10 @@ void ProcessTelegogo() {
     }
 
     void* match = game_sdk->Curent_Match();
-    if (!match) return.
+    if (!match) return;
 
     void* localPlayer = game_sdk->GetLocalPlayer(match);
-    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return.
+    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return;
 
     static float timer = 0.0f;
 
@@ -761,7 +761,7 @@ void ProcessTelegogo() {
         if (players && players->getValues()) {
             for (int i = 0; i < players->getNumValues(); i++) {
                 void* enemy = players->getValues()[i];
-                if (!enemy || enemy == localPlayer) continue.
+                if (!enemy || enemy == localPlayer) continue;
 
                 void* enemyTF = game_sdk->Component_GetTransform(enemy);
                 if (enemyTF) {
@@ -770,241 +770,241 @@ void ProcessTelegogo() {
                 }
             }
         }
-        Telegogo_needsRestore = true.
-        phaseCompleted = false.
+        Telegogo_needsRestore = true;
+        phaseCompleted = false;
     }
 
-    timer += ImGui::GetIO().DeltaTime.
+    timer += ImGui::GetIO().DeltaTime;
 
     if (timer <= 0.5f) {
         if (camTF) {
-            Vector3 camPos = tanghinh::Transform_GetPosition(camTF).
-            camPos.y = Telegogo_originalCameraY - 3.0f.
-            tanghinh::Transform_SetPosition(camTF, ToVvector3(camPos)).
+            Vector3 camPos = tanghinh::Transform_GetPosition(camTF);
+            camPos.y = Telegogo_originalCameraY - 3.0f;
+            tanghinh::Transform_SetPosition(camTF, ToVvector3(camPos));
         }
 
-        auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120).
+        auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120);
         if (players && players->getValues()) {
             for (int i = 0; i < players->getNumValues(); i++) {
-                void* enemy = players->getValues()[i].
-                if (!enemy || enemy == localPlayer) continue.
+                void* enemy = players->getValues()[i];
+                if (!enemy || enemy == localPlayer) continue;
 
-                void* enemyTF = game_sdk->Component_GetTransform(enemy).
+                void* enemyTF = game_sdk->Component_GetTransform(enemy);
                 if (enemyTF && Telegogo_enemyOriginalY.find(enemy) != Telegogo_enemyOriginalY.end()) {
-                    Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF).
-                    enemyPos.y = Telegogo_enemyOriginalY[enemy] - 2.0f.
-                    tanghinh::Transform_SetPosition(enemyTF, ToVvector3(enemyPos)).
+                    Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF);
+                    enemyPos.y = Telegogo_enemyOriginalY[enemy] - 2.0f;
+                    tanghinh::Transform_SetPosition(enemyTF, ToVvector3(enemyPos));
                 }
             }
         }
 
-        isUnderground = true.
-        phaseCompleted = false.
+        isUnderground = true;
+        phaseCompleted = false;
     }
     else if (timer <= 1.0f) {
         if (camTF) {
-            Vector3 camPos = tanghinh::Transform_GetPosition(camTF).
-            camPos.y = Telegogo_originalCameraY.
-            tanghinh::Transform_SetPosition(camTF, ToVvector3(camPos)).
+            Vector3 camPos = tanghinh::Transform_GetPosition(camTF);
+            camPos.y = Telegogo_originalCameraY;
+            tanghinh::Transform_SetPosition(camTF, ToVvector3(camPos));
         }
 
-        auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120).
+        auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120);
         if (players && players->getValues()) {
             for (int i = 0; i < players->getNumValues(); i++) {
-                void* enemy = players->getValues()[i].
-                if (!enemy || enemy == localPlayer) continue.
+                void* enemy = players->getValues()[i];
+                if (!enemy || enemy == localPlayer) continue;
 
-                void* enemyTF = game_sdk->Component_GetTransform(enemy).
+                void* enemyTF = game_sdk->Component_GetTransform(enemy);
                 if (enemyTF && Telegogo_enemyOriginalY.find(enemy) != Telegogo_enemyOriginalY.end()) {
-                    Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF).
-                    enemyPos.y = Telegogo_enemyOriginalY[enemy].
-                    tanghinh::Transform_SetPosition(enemyTF, ToVvector3(enemyPos)).
+                    Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF);
+                    enemyPos.y = Telegogo_enemyOriginalY[enemy];
+                    tanghinh::Transform_SetPosition(enemyTF, ToVvector3(enemyPos));
                 }
             }
         }
 
-        isUnderground = false.
-        phaseCompleted = true.
+        isUnderground = false;
+        phaseCompleted = true;
     }
     else {
-        timer = 0.0f.
+        timer = 0.0f;
     }
 }
 
 void ProcessTeleEnmy() {
-    if (!Vars.TeleEnmy) return.
+    if (!Vars.TeleEnmy) return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* localPlayer = game_sdk->GetLocalPlayer(match).
-    if (!localPlayer) return.
+    void* localPlayer = game_sdk->GetLocalPlayer(match);
+    if (!localPlayer) return;
 
-    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120).
-    if (!players || !players->getValues()) return.
+    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120);
+    if (!players || !players->getValues()) return;
 
-    void* playerTF = game_sdk->Component_GetTransform(localPlayer).
-    if (!playerTF) return.
+    void* playerTF = game_sdk->Component_GetTransform(localPlayer);
+    if (!playerTF) return;
 
-    Vector3 playerPos = tanghinh::Transform_GetPosition(playerTF).
-    Vector3 playerForward = game_sdk->GetForward(playerTF).
+    Vector3 playerPos = tanghinh::Transform_GetPosition(playerTF);
+    Vector3 playerForward = game_sdk->GetForward(playerTF);
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void* enemy = players->getValues()[i].
+        void* enemy = players->getValues()[i];
 
-        if (!enemy || enemy == localPlayer || game_sdk->get_isLocalTeam(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
+        if (!enemy || enemy == localPlayer || game_sdk->get_isLocalTeam(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
 
-        void* enemyTF = game_sdk->Component_GetTransform(enemy).
-        if (!enemyTF) continue.
+        void* enemyTF = game_sdk->Component_GetTransform(enemy);
+        if (!enemyTF) continue;
 
-        Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF).
+        Vector3 enemyPos = tanghinh::Transform_GetPosition(enemyTF);
 
-        float dx = playerPos.x - enemyPos.x.
-        float dz = playerPos.z - enemyPos.z.
-        float distance = sqrt(dx*dx + dz*dz).
+        float dx = playerPos.x - enemyPos.x;
+        float dz = playerPos.z - enemyPos.z;
+        float distance = sqrt(dx*dx + dz*dz);
 
         if (distance >= 1.0f && distance <= Vars.TeleEnmyDistance) {
-            float sideOffset = 0.8f.
+            float sideOffset = 0.8f;
             Vector3 sidePos = {
                 playerPos.x + (playerForward.z * sideOffset),
                 enemyPos.y,
                 playerPos.z - (playerForward.x * sideOffset)
-            }.
+            };
 
-            Vector3 currentEnemyPos = tanghinh::Transform_GetPosition(enemyTF).
+            Vector3 currentEnemyPos = tanghinh::Transform_GetPosition(enemyTF);
             Vector3 smoothedPos = {
                 currentEnemyPos.x + (sidePos.x - currentEnemyPos.x) * 0.5f,
                 sidePos.y,
                 currentEnemyPos.z + (sidePos.z - currentEnemyPos.z) * 0.5f
-            }.
+            };
 
             Vvector3 newPos = {
                 smoothedPos.x,
                 smoothedPos.y,
                 smoothedPos.z
-            }.
-            tanghinh::Transform_SetPosition(enemyTF, newPos).
+            };
+            tanghinh::Transform_SetPosition(enemyTF, newPos);
         }
     }
 }
 
 void ProcessSmoothHorizontalTeleport() {
-    if (!isSmoothTeleportActive) return.
+    if (!isSmoothTeleportActive) return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* localPlayer = game_sdk->GetLocalPlayer(match).
-    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return.
+    void* localPlayer = game_sdk->GetLocalPlayer(match);
+    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return;
 
-    void* playerTF = game_sdk->Component_GetTransform(localPlayer).
-    Vector3 currentPos = tanghinh::Transform_GetPosition(playerTF).
+    void* playerTF = game_sdk->Component_GetTransform(localPlayer);
+    Vector3 currentPos = tanghinh::Transform_GetPosition(playerTF);
 
-    smoothTeleportProgress += ImGui::GetIO().DeltaTime * smoothTeleportSpeed.
+    smoothTeleportProgress += ImGui::GetIO().DeltaTime * smoothTeleportSpeed;
 
-    Vector3 newPos.
+    Vector3 newPos;
     if (smoothTeleportProgress >= 1.0f) {
-        newPos = smoothTeleportTarget.
-        isSmoothTeleportActive = false.
+        newPos = smoothTeleportTarget;
+        isSmoothTeleportActive = false;
     } else {
-        newPos = Vector3::Lerp(currentPos, smoothTeleportTarget, smoothTeleportProgress).
+        newPos = Vector3::Lerp(currentPos, smoothTeleportTarget, smoothTeleportProgress);
     }
 
-    tanghinh::Transform_SetPosition(playerTF, Vvector3{newPos.x, newPos.y, newPos.z}).
+    tanghinh::Transform_SetPosition(playerTF, Vvector3{newPos.x, newPos.y, newPos.z});
 
-    float remainingDistance = Vector3::Distance(newPos, smoothTeleportTarget).
+    float remainingDistance = Vector3::Distance(newPos, smoothTeleportTarget);
     if (remainingDistance < 0.1f) {
-        isSmoothTeleportActive = false.
+        isSmoothTeleportActive = false;
     }
 }
 
 void InstantHorizontalTeleport() {
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* localPlayer = game_sdk->GetLocalPlayer(match).
-    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return.
+    void* localPlayer = game_sdk->GetLocalPlayer(match);
+    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return;
 
-    void* closestEnemy = nullptr.
-    float closestDistance = FLT_MAX.
+    void* closestEnemy = nullptr;
+    float closestDistance = FLT_MAX;
 
-    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120).
-    if (!players || !players->getValues()) return.
+    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120);
+    if (!players || !players->getValues()) return;
 
-    Vector3 playerPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(localPlayer)).
+    Vector3 playerPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(localPlayer));
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void* enemy = players->getValues()[i].
-        if (!enemy || enemy == localPlayer) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
+        void* enemy = players->getValues()[i];
+        if (!enemy || enemy == localPlayer) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
 
-        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(enemy)).
-        float distance = Vector3::Distance(playerPos, enemyPos).
+        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(enemy));
+        float distance = Vector3::Distance(playerPos, enemyPos);
 
         if (distance < closestDistance) {
-            closestDistance = distance.
-            closestEnemy = enemy.
+            closestDistance = distance;
+            closestEnemy = enemy;
         }
     }
 
     if (closestEnemy) {
-        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(closestEnemy)).
+        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(closestEnemy));
 
         Vvector3 newPos = {
             enemyPos.x,
             playerPos.y,
             enemyPos.z
-        }.
+        };
 
-        tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(localPlayer), newPos).
+        tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(localPlayer), newPos);
     }
 }
 
 void ProcessFastlanding() {
-    if (!Vars.fast) return.
+    if (!Vars.fast) return;
 
-    isfly = Vars.fast.
+    isfly = Vars.fast;
 
-    static auto lastTime = std::chrono::steady_clock::now().
-    auto now = std::chrono::steady_clock::now().
-    float deltaTime = std::chrono::duration<float>(now - lastTime).count().
-    lastTime = now.
-    if (deltaTime > 0.1f) deltaTime = 0.016f.
+    static auto lastTime = std::chrono::steady_clock::now();
+    auto now = std::chrono::steady_clock::now();
+    float deltaTime = std::chrono::duration<float>(now - lastTime).count();
+    lastTime = now;
+    if (deltaTime > 0.1f) deltaTime = 0.016f;
 
-    if (!game_sdk || !game_sdk->Curent_Match) return.
+    if (!game_sdk || !game_sdk->Curent_Match) return;
 
-    void *match = game_sdk->Curent_Match().
-    if (!match) return.
+    void *match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void *local = game_sdk->GetLocalPlayer(match).
-    if (!local) return.
+    void *local = game_sdk->GetLocalPlayer(match);
+    if (!local) return;
 
     try {
-        void *localTF = game_sdk->Component_GetTransform(local).
-        if (!localTF) return.
+        void *localTF = game_sdk->Component_GetTransform(local);
+        if (!localTF) return;
 
-        Vector3 currentPos = game_sdk->get_position(localTF).
-        Vector3 newPos = currentPos.
+        Vector3 currentPos = game_sdk->get_position(localTF);
+        Vector3 newPos = currentPos;
 
-        float speedMultiplier = flySpeed * deltaTime.
+        float speedMultiplier = flySpeed * deltaTime;
 
         if (currentPos.y < flyHeight) {
-            float climbSpeed = (flyHeight - currentPos.y) * 5.0f * deltaTime.
-            newPos.y += (climbSpeed > speedMultiplier) ? speedMultiplier : climbSpeed.
+            float climbSpeed = (flyHeight - currentPos.y) * 5.0f * deltaTime;
+            newPos.y += (climbSpeed > speedMultiplier) ? speedMultiplier : climbSpeed;
         } else {
-            newPos.y = flyHeight.
+            newPos.y = flyHeight;
         }
 
-        newPos.z += speedMultiplier * 2.0f.
+        newPos.z += speedMultiplier * 2.0f;
 
-        float groundLevel = 0.5f.
+        float groundLevel = 0.5f;
         if (newPos.y < groundLevel) {
-            newPos.y = flyHeight.
+            newPos.y = flyHeight;
         }
 
-        tanghinh::Transform_SetPosition(localTF, Vvector3(newPos.x, newPos.y, newPos.z)).
+        tanghinh::Transform_SetPosition(localTF, Vvector3(newPos.x, newPos.y, newPos.z));
 
     } catch (...) {
         // printf("Controlled Flight Active\n");
@@ -1014,239 +1014,239 @@ void ProcessFastlanding() {
 void Processmoveplayer()
 {
     if (!Vars.moveplayer)
-        return.
+        return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* local_player = game_sdk->GetLocalPlayer(match).
-    if (!local_player) return.
+    void* local_player = game_sdk->GetLocalPlayer(match);
+    if (!local_player) return;
 
-    float speed = std::clamp(Vars.moveplayerSpeed, 0.0f, 6.0f).
+    float speed = std::clamp(Vars.moveplayerSpeed, 0.0f, 6.0f);
 
-    Vector3 mountPlayer = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(local_player)).
+    Vector3 mountPlayer = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(local_player));
 
-    Vector3 forwardMove = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera())) * speed.
-    Vector3 newPosition = mountPlayer + forwardMove.
+    Vector3 forwardMove = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera())) * speed;
+    Vector3 newPosition = mountPlayer + forwardMove;
 
-    newPosition.y = mountPlayer.y.
+    newPosition.y = mountPlayer.y;
 
-    Vvector3 vPosition = {newPosition.x, newPosition.y, newPosition.z}.
+    Vvector3 vPosition = {newPosition.x, newPosition.y, newPosition.z};
 
-    tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(local_player), vPosition).
+    tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(local_player), vPosition);
 }
 
 void Processmapfly()
 {
     if (!Vars.mapfly)
-        return.
+        return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* local_player = game_sdk->GetLocalPlayer(match).
-    if (!local_player) return.
+    void* local_player = game_sdk->GetLocalPlayer(match);
+    if (!local_player) return;
 
-    float speed = std::clamp(Vars.mapflySpeed, 0.0f, 6.0f).
+    float speed = std::clamp(Vars.mapflySpeed, 0.0f, 6.0f);
 
-    Vector3 mountPlayer = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(local_player)).
+    Vector3 mountPlayer = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(local_player));
 
-    Vector3 forwardMove = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera())) * speed.
-    Vector3 newPosition = mountPlayer + forwardMove.
+    Vector3 forwardMove = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera())) * speed;
+    Vector3 newPosition = mountPlayer + forwardMove;
 
-    newPosition.y = mountPlayer.y.
+    newPosition.y = mountPlayer.y;
 
-    Vvector3 vPosition = {newPosition.x, newPosition.y, newPosition.z}.
+    Vvector3 vPosition = {newPosition.x, newPosition.y, newPosition.z};
 
-    tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(local_player), vPosition).
+    tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(local_player), vPosition);
 }
 
 void ProcessTelekill() {
-    if (!Vars.Telekill) return.
+    if (!Vars.Telekill) return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* localPlayer = game_sdk->GetLocalPlayer(match).
-    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return.
+    void* localPlayer = game_sdk->GetLocalPlayer(match);
+    if (!localPlayer || !game_sdk->Component_GetTransform(localPlayer)) return;
 
-    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120).
-    if (!players || !players->getValues()) return.
+    auto* players = *(Dictionary<uint8_t*, void**>**)((uintptr_t)match + 0x120);
+    if (!players || !players->getValues()) return;
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void* enemy = players->getValues()[i].
-        if (!enemy || enemy == localPlayer) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
+        void* enemy = players->getValues()[i];
+        if (!enemy || enemy == localPlayer) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
 
-        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(enemy)).
-        Vector3 playerPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(localPlayer)).
+        Vector3 enemyPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(enemy));
+        Vector3 playerPos = tanghinh::Transform_GetPosition(game_sdk->Component_GetTransform(localPlayer));
 
         Vvector3 newPos = {
             enemyPos.x + Vars.TeleportOffset,
             playerPos.y,
             enemyPos.z + Vars.TeleportOffset
-        }.
+        };
 
-        tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(localPlayer), newPos).
+        tanghinh::Transform_SetPosition(game_sdk->Component_GetTransform(localPlayer), newPos);
 
-        Vars.Telekill = false.
+        Vars.Telekill = false;
     }
 }
 
-static clock_t lastWeaponChangeTime = 0.
-static int changeInterval = 3000000.
+static clock_t lastWeaponChangeTime = 0;
+static int changeInterval = 3000000;
 
 void ProcessAutoTroca() {
-    if (!Vars.AutoTroca) return.
+    if (!Vars.AutoTroca) return;
 
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void* LocalPlayer = game_sdk->GetLocalPlayer(match).
-    if (!LocalPlayer) return.
+    void* LocalPlayer = game_sdk->GetLocalPlayer(match);
+    if (!LocalPlayer) return;
 
-    clock_t currentTime = clock().
-    if (currentTime - lastWeaponChangeTime < changeInterval) return.
+    clock_t currentTime = clock();
+    if (currentTime - lastWeaponChangeTime < changeInterval) return;
 
-    bool enemyVisible = false.
-    Dictionary<uint8_t*, void**>* players = *(Dictionary<uint8_t*, void**>**)((long)match + 0x120).
+    bool enemyVisible = false;
+    Dictionary<uint8_t*, void**>* players = *(Dictionary<uint8_t*, void**>**)((long)match + 0x120);
 
     if (players && players->getValues()) {
         for (int i = 0; i < players->getNumValues(); i++) {
-            void* enemy = players->getValues()[i].
-            if (!enemy || enemy == LocalPlayer || game_sdk->get_isLocalTeam(enemy)) continue.
-            if (game_sdk->get_IsDieing(enemy)) continue.
+            void* enemy = players->getValues()[i];
+            if (!enemy || enemy == LocalPlayer || game_sdk->get_isLocalTeam(enemy)) continue;
+            if (game_sdk->get_IsDieing(enemy)) continue;
 
             if (tanghinh::isVisible(enemy)) {
-                enemyVisible = true.
-                break.
+                enemyVisible = true;
+                break;
             }
         }
     }
 
     if (enemyVisible) {
-        sID = !sID.
-        SwapWeapon(LocalPlayer, sID, true).
-        lastWeaponChangeTime = currentTime.
+        sID = !sID;
+        SwapWeapon(LocalPlayer, sID, true);
+        lastWeaponChangeTime = currentTime;
     }
 }
 
 void ProcessUpOneEnemy() {
     if (!Vars.Enable || !Vars.UpPlayerOne)
-        return.
+        return;
 
-    void *match = game_sdk->Curent_Match().
-    if (!match) return.
+    void *match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void *local = game_sdk->GetLocalPlayer(match).
-    if (!local || !game_sdk->Component_GetTransform(local)) return.
+    void *local = game_sdk->GetLocalPlayer(match);
+    if (!local || !game_sdk->Component_GetTransform(local)) return;
 
-    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120).
-    if (!players || !players->getValues()) return.
+    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120);
+    if (!players || !players->getValues()) return;
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void *enemy = players->getValues()[i].
-        if (!enemy || enemy == local) continue.
-        if (!game_sdk->Component_GetTransform(enemy)) continue.
-        if (!game_sdk->get_MaxHP(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
-        if (game_sdk->GetHp(enemy) <= 0) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
+        void *enemy = players->getValues()[i];
+        if (!enemy || enemy == local) continue;
+        if (!game_sdk->Component_GetTransform(enemy)) continue;
+        if (!game_sdk->get_MaxHP(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
+        if (game_sdk->GetHp(enemy) <= 0) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
 
-        void *enemyTF = game_sdk->Component_GetTransform(enemy).
-        void *localTF = game_sdk->Component_GetTransform(local).
-        if (!enemyTF || !localTF) continue.
+        void *enemyTF = game_sdk->Component_GetTransform(enemy);
+        void *localTF = game_sdk->Component_GetTransform(local);
+        if (!enemyTF || !localTF) continue;
 
-        Vector3 enemyPos = game_sdk->get_position(enemyTF).
-        Vector3 localPos = game_sdk->get_position(localTF).
-        float distance = Vector3::Distance(localPos, enemyPos).
-        if (distance <= 10.0f) continue.
+        Vector3 enemyPos = game_sdk->get_position(enemyTF);
+        Vector3 localPos = game_sdk->get_position(localTF);
+        float distance = Vector3::Distance(localPos, enemyPos);
+        if (distance <= 10.0f) continue;
 
-        float groundY = enemyPos.y.
-        float targetY = groundY + 5.7f.
+        float groundY = enemyPos.y;
+        float targetY = groundY + 5.7f;
 
-        float step = 0.35f.
+        float step = 0.35f;
 
         if (enemyPos.y < targetY - 0.1f)
-            enemyPos.y += step.
+            enemyPos.y += step;
         else if (enemyPos.y > targetY + 0.1f)
-            enemyPos.y -= step.
+            enemyPos.y -= step;
 
-        tanghinh::Transform_SetPosition(enemyTF, Vvector3(enemyPos.x, enemyPos.y, enemyPos.z)).
+        tanghinh::Transform_SetPosition(enemyTF, Vvector3(enemyPos.x, enemyPos.y, enemyPos.z));
     }
 }
 
 void ProcessNinjaRun() {
     if (!Vars.Enable || !Vars.Ninjarun)
-        return.
-    void* match = game_sdk->Curent_Match().
-    if (!match) return.
-    void* local = game_sdk->GetLocalPlayer(match).
-    if (!local) return.
-    void* transform = game_sdk->Component_GetTransform(local).
-    if (!transform) return.
-    Vector3 currentPos = game_sdk->get_position(transform).
-    Vector3 forward = game_sdk->GetForward(transform).
-    currentPos.x += forward.x * 0.8f.
-    currentPos.y += forward.y * 0.8f.
-    currentPos.z += forward.z * 0.8f.
-    tanghinh::Transform_SetPosition(transform, Vvector3{currentPos.x, currentPos.y, currentPos.z}).
+        return;
+    void* match = game_sdk->Curent_Match();
+    if (!match) return;
+    void* local = game_sdk->GetLocalPlayer(match);
+    if (!local) return;
+    void* transform = game_sdk->Component_GetTransform(local);
+    if (!transform) return;
+    Vector3 currentPos = game_sdk->get_position(transform);
+    Vector3 forward = game_sdk->GetForward(transform);
+    currentPos.x += forward.x * 0.8f;
+    currentPos.y += forward.y * 0.8f;
+    currentPos.z += forward.z * 0.8f;
+    tanghinh::Transform_SetPosition(transform, Vvector3{currentPos.x, currentPos.y, currentPos.z});
 }
 
 void ProcessUndergroundKill() {
     if (!Vars.Enable || !Vars.UndergroundKill) {
         if (cameraAdjusted) {
-            void *camTF = game_sdk->Component_GetTransform(game_sdk->get_camera()).
+            void *camTF = game_sdk->Component_GetTransform(game_sdk->get_camera());
             if (camTF) {
-                Vector3 camPos = game_sdk->get_position(camTF).
-                camPos.y += 5.0f.
-                tanghinh::Transform_SetPosition(camTF, Vvector3{camPos.x, camPos.y, camPos.z}).
+                Vector3 camPos = game_sdk->get_position(camTF);
+                camPos.y += 5.0f;
+                tanghinh::Transform_SetPosition(camTF, Vvector3{camPos.x, camPos.y, camPos.z});
             }
-            cameraAdjusted = false.
+            cameraAdjusted = false;
         }
-        return.
+        return;
     }
 
-    Vars.UpPlayerOne = false.
+    Vars.UpPlayerOne = false;
 
-    void *match = game_sdk->Curent_Match().
-    if (!match) return.
+    void *match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void *local = game_sdk->GetLocalPlayer(match).
-    if (!local || !game_sdk->Component_GetTransform(local)) return.
+    void *local = game_sdk->GetLocalPlayer(match);
+    if (!local || !game_sdk->Component_GetTransform(local)) return;
 
-    void *camTF = game_sdk->Component_GetTransform(game_sdk->get_camera()).
+    void *camTF = game_sdk->Component_GetTransform(game_sdk->get_camera());
     if (camTF && !cameraAdjusted) {
-        Vector3 camPos = game_sdk->get_position(camTF).
-        camPos.y -= 5.0f.
-        tanghinh::Transform_SetPosition(camTF, Vvector3{camPos.x, camPos.y, camPos.z}).
-        cameraAdjusted = true.
+        Vector3 camPos = game_sdk->get_position(camTF);
+        camPos.y -= 5.0f;
+        tanghinh::Transform_SetPosition(camTF, Vvector3{camPos.x, camPos.y, camPos.z});
+        cameraAdjusted = true;
     }
 
-    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120).
-    if (!players || !players->getValues()) return.
+    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120);
+    if (!players || !players->getValues()) return;
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void *enemy = players->getValues()[i].
-        if (!enemy || enemy == local) continue.
-        if (!game_sdk->Component_GetTransform(enemy)) continue.
-        if (!game_sdk->get_MaxHP(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
-        if (game_sdk->GetHp(enemy) <= 0) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
+        void *enemy = players->getValues()[i];
+        if (!enemy || enemy == local) continue;
+        if (!game_sdk->Component_GetTransform(enemy)) continue;
+        if (!game_sdk->get_MaxHP(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
+        if (game_sdk->GetHp(enemy) <= 0) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
 
-        void *enemyTF = game_sdk->Component_GetTransform(enemy).
-        Vector3 enemyPos = game_sdk->get_position(enemyTF).
+        void *enemyTF = game_sdk->Component_GetTransform(enemy);
+        Vector3 enemyPos = game_sdk->get_position(enemyTF);
 
         if (enemyOriginalY.find(enemy) == enemyOriginalY.end()) {
-            enemyOriginalY[enemy] = enemyPos.y.
+            enemyOriginalY[enemy] = enemyPos.y;
         }
 
-        float targetY = enemyOriginalY[enemy] - 2.0f.
+        float targetY = enemyOriginalY[enemy] - 2.0f;
         if (abs(enemyPos.y - targetY) > 0.1f) {
-            enemyPos.y = targetY.
-            tanghinh::Transform_SetPosition(enemyTF, Vvector3{enemyPos.x, enemyPos.y, enemyPos.z}).
+            enemyPos.y = targetY;
+            tanghinh::Transform_SetPosition(enemyTF, Vvector3{enemyPos.x, enemyPos.y, enemyPos.z});
         }
     }
 }
@@ -1260,33 +1260,33 @@ bool ShouldAimNow(void* localPlayer, int aimWhen) {
 }
 
 void ProcessNoRecoil(void* instance, Vector3* recoilVec, float a1, float a2) {
-    if (!Vars.NoRecoil || !Vars.Enable) return.
-    recoilVec->x = 0.
-    recoilVec->y = 0.
-    recoilVec->z = 0.
+    if (!Vars.NoRecoil || !Vars.Enable) return;
+    recoilVec->x = 0;
+    recoilVec->y = 0;
+    recoilVec->z = 0;
 }
 
 void ProcessAimbot()
 {
     if (!Vars.Aimbot)
-        return.
-    void *CurrentMatch = game_sdk->Curent_Match().
+        return;
+    void *CurrentMatch = game_sdk->Curent_Match();
     if (!CurrentMatch)
-        return.
-    void *LocalPlayer = game_sdk->GetLocalPlayer(CurrentMatch).
+        return;
+    void *LocalPlayer = game_sdk->GetLocalPlayer(CurrentMatch);
     if (!LocalPlayer || !game_sdk->Component_GetTransform(LocalPlayer))
-        return.
+        return;
     if (game_sdk->get_IsDieing(LocalPlayer))
-        return.
-    void *closestEnemy = GetClosestEnemy().
+        return;
+    void *closestEnemy = GetClosestEnemy();
     if (!closestEnemy || !game_sdk->Component_GetTransform(closestEnemy))
-        return.
+        return;
     if (game_sdk->get_IsDieing(closestEnemy))
-        return.
+        return;
     if (!game_sdk->get_isVisible(closestEnemy))
-        return.
+        return;
 
-    Vector3 EnemyLocation.
+    Vector3 EnemyLocation;
     switch(Vars.Target) {
 
             break;
@@ -1295,159 +1295,159 @@ void ProcessAimbot()
             break;
     }
     if (EnemyLocation == Vector3::zero())
-        return.
+        return;
 
-    Vector3 PlayerLocation = CameraMain(LocalPlayer).
+    Vector3 PlayerLocation = CameraMain(LocalPlayer);
     if (PlayerLocation == Vector3::zero())
-        return.
+        return;
 
-    Quaternion PlayerLook = GetRotationToTheLocation(EnemyLocation, 0.1f, PlayerLocation).
+    Quaternion PlayerLook = GetRotationToTheLocation(EnemyLocation, 0.1f, PlayerLocation);
 
-    bool IsScopeOn = game_sdk->get_IsSighting(LocalPlayer).
-    bool IsFiring = game_sdk->get_IsFiring(LocalPlayer).
+    bool IsScopeOn = game_sdk->get_IsSighting(LocalPlayer);
+    bool IsFiring = game_sdk->get_IsFiring(LocalPlayer);
 
     bool shouldAim =
         (Vars.AimWhen == 0) ||
         (Vars.AimWhen == 1 && IsFiring) ||
-        (Vars.AimWhen == 2 && IsScopeOn).
+        (Vars.AimWhen == 2 && IsScopeOn);
 
     if (shouldAim)
     {
-        game_sdk->set_aim(LocalPlayer, PlayerLook).
+        game_sdk->set_aim(LocalPlayer, PlayerLook);
     }
 }
 
 void get_players() {
 
-    ImDrawList *draw_list = ImGui::GetBackgroundDrawList().
-    int numberOfPlayersAround = 0.
+    ImDrawList *draw_list = ImGui::GetBackgroundDrawList();
+    int numberOfPlayersAround = 0;
 
     if (!draw_list)
-        return.
+        return;
 
     try {
-        ProcessAimbot().
-        ProcessAutoTroca().
-        ProcessTeleEnmy().
-        ProcessMasskill().
-        ProcessTelekill().
-        ProcessTelegogo().
-        ProcessNinjaRun().
-        ProcessUndergroundKill().
-        Processmoveplayer().
-        ProcessFastlanding().
-        Processmapfly().
-        ProcessUpOneEnemy().
-        ProcessSmoothHorizontalTeleport().
+        ProcessAimbot();
+        ProcessAutoTroca();
+        ProcessTeleEnmy();
+        ProcessMasskill();
+        ProcessTelekill();
+        ProcessTelegogo();
+        ProcessNinjaRun();
+        ProcessUndergroundKill();
+        Processmoveplayer();
+        ProcessFastlanding();
+        Processmapfly();
+        ProcessUpOneEnemy();
+        ProcessSmoothHorizontalTeleport();
 
         // Only draw ESP if enabled
         if (!Vars.Enable)
-            return.
-        void *current_Match = game_sdk->Curent_Match().
+            return;
+        void *current_Match = game_sdk->Curent_Match();
         if (!current_Match)
-            return.
+            return;
 
-        void *local_player = game_sdk->GetLocalPlayer(current_Match).
+        void *local_player = game_sdk->GetLocalPlayer(current_Match);
         if (!local_player)
-            return.
+            return;
 
-        Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)current_Match + 0x120).
+        Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)current_Match + 0x120);
         if (!players || !players->getValues())
-            return.
+            return;
 
-        void *camera = game_sdk->get_camera().
+        void *camera = game_sdk->get_camera();
         if (!camera)
-            return.
+            return;
 
         for (int u = 0; u < players->getNumValues(); u++) {
-            void *closestEnemy = players->getValues()[u].
+            void *closestEnemy = players->getValues()[u];
             if (!closestEnemy ||
                 !game_sdk->Component_GetTransform(closestEnemy) ||
                 closestEnemy == local_player ||
                 !game_sdk->get_MaxHP(closestEnemy) ||
                 game_sdk->get_isLocalTeam(closestEnemy)) {
-                continue.
+                continue;
             }
-            numberOfPlayersAround++.
+            numberOfPlayersAround++;
 
-            Vector3 pos = getPosition(closestEnemy).
-            Vector3 pos2 = getPosition(local_player).
-            float distance = Vector3::Distance(pos, pos2).
+            Vector3 pos = getPosition(closestEnemy);
+            Vector3 pos2 = getPosition(local_player);
+            float distance = Vector3::Distance(pos, pos2);
             if (distance > 200.0f)
-                continue.
+                continue;
 
-            bool isEnemyDead = game_sdk->get_IsDieing(closestEnemy).
-            bool isEnemyVisible = tanghinh::isVisible(closestEnemy).
+            bool isEnemyDead = game_sdk->get_IsDieing(closestEnemy);
+            bool isEnemyVisible = tanghinh::isVisible(closestEnemy);
 
-            bool w2sc.
-            ImVec2 top_pos = Camera$$WorldToScreen::Regular(pos + Vector3(0, 1.6, 0)).
-            ImVec2 bot_pos = Camera$$WorldToScreen::Regular(pos).
-            ImVec2 pos_3 = Camera$$WorldToScreen::Checker(pos, w2sc).
-            auto pmtXtop = top_pos.x.
-            auto pmtXbottom = bot_pos.x.
+            bool w2sc;
+            ImVec2 top_pos = Camera$$WorldToScreen::Regular(pos + Vector3(0, 1.6, 0));
+            ImVec2 bot_pos = Camera$$WorldToScreen::Regular(pos);
+            ImVec2 pos_3 = Camera$$WorldToScreen::Checker(pos, w2sc);
+            auto pmtXtop = top_pos.x;
+            auto pmtXbottom = bot_pos.x;
             if (top_pos.x > bot_pos.x) {
-                pmtXtop = bot_pos.x.
-                pmtXbottom = top_pos.x.
+                pmtXtop = bot_pos.x;
+                pmtXbottom = top_pos.x;
             }
-            Camera$$WorldToScreen::Checker(pos + Vector3(0, 0.75f, 0), w2sc).
-            float calculatedPosition = fabs((top_pos.y - bot_pos.y) * (0.0092f / 0.019f) / 2).
+            Camera$$WorldToScreen::Checker(pos + Vector3(0, 0.75f, 0), w2sc);
+            float calculatedPosition = fabs((top_pos.y - bot_pos.y) * (0.0092f / 0.019f) / 2);
 
             ImRect rect(
                 ImVec2(pmtXtop - calculatedPosition, top_pos.y),
-                ImVec2(pmtXbottom + calculatedPosition, bot_pos.y)).
-            const auto &viewpos = game_sdk->get_position(game_sdk->Component_GetTransform(game_sdk->get_camera())).
+                ImVec2(pmtXbottom + calculatedPosition, bot_pos.y));
+            const auto &viewpos = game_sdk->get_position(game_sdk->Component_GetTransform(game_sdk->get_camera()));
 
             if (w2sc) {
                 if (Vars.lines) {
     // calcula o ponto inicial da linha baseado no estilo escolhido
-    float centerX = ImGui::GetIO().DisplaySize.x / 2.0f.
-    ImVec2 start.
+    float centerX = ImGui::GetIO().DisplaySize.x / 2.0f;
+    ImVec2 start;
     if (Vars.LineStyle == 0) {
         // Cima (topo) - 15 px do topo para não colar na borda
-        start = ImVec2(centerX, 15.0f).
+        start = ImVec2(centerX, 15.0f);
     }
     else {
         // Baixo (rodapé) - 15 px acima do bottom
-        start = ImVec2(centerX, ImGui::GetIO().DisplaySize.y - 15.0f).
+        start = ImVec2(centerX, ImGui::GetIO().DisplaySize.y - 15.0f);
     }
-    ImVec2 end = ImVec2(rect.GetCenter().x, rect.Min.y).
-    DrawLine(draw_list, start, end, 1.0f, isEnemyDead, isEnemyVisible).
+    ImVec2 end = ImVec2(rect.GetCenter().x, rect.Min.y);
+    DrawLine(draw_list, start, end, 1.0f, isEnemyDead, isEnemyVisible);
 }
 
                 if (Vars.Box) {
-    ImColor boxColor = isEnemyDead ? ImColor(espi) : isEnemyVisible ? ImColor(espv) : ImColor(espi).
+    ImColor boxColor = isEnemyDead ? ImColor(espi) : isEnemyVisible ? ImColor(espv) : ImColor(espi);
 
     if (Vars.BoxStyle == 0) {
-        draw_list->AddRect(rect.Min, rect.Max, boxColor, 0.0f, 0, 1.0f).
+        draw_list->AddRect(rect.Min, rect.Max, boxColor, 0.0f, 0, 1.0f);
     }
     else if (Vars.BoxStyle == 1) {
-        DrawCornerBox(draw_list, rect.Min, rect.Max, boxColor, 1.0f).
+        DrawCornerBox(draw_list, rect.Min, rect.Max, boxColor, 1.0f);
     }
     else if (Vars.BoxStyle == 2) {
-        DrawRoundBox(draw_list, rect.Min, rect.Max, boxColor, 1.0f).
+        DrawRoundBox(draw_list, rect.Min, rect.Max, boxColor, 1.0f);
     }
 
     if (Vars.Outline) {
-        draw_list->AddRect(rect.Min - ImVec2(1, 1), rect.Max + ImVec2(1, 1), ImColor(0, 0, 0)).
-        draw_list->AddRect(rect.Min + ImVec2(1, 1), rect.Max - ImVec2(1, 1), ImColor(0, 0, 0)).
+        draw_list->AddRect(rect.Min - ImVec2(1, 1), rect.Max + ImVec2(1, 1), ImColor(0, 0, 0));
+        draw_list->AddRect(rect.Min + ImVec2(1, 1), rect.Max - ImVec2(1, 1), ImColor(0, 0, 0));
     }
 }
 
                 if (Vars.Health) {
-    auto health = game_sdk->GetHp(closestEnemy).
-    auto maxhealth = game_sdk->get_MaxHP(closestEnemy).
+    auto health = game_sdk->GetHp(closestEnemy);
+    auto maxhealth = game_sdk->get_MaxHP(closestEnemy);
 
-    float health_multiplier = (float)health / (float)maxhealth.
-    if (health_multiplier < 0) health_multiplier = 0.
-    if (health_multiplier > 1) health_multiplier = 1.
+    float health_multiplier = (float)health / (float)maxhealth;
+    if (health_multiplier < 0) health_multiplier = 0;
+    if (health_multiplier > 1) health_multiplier = 1;
 
-    float health_bar_pos.
+    float health_bar_pos;
 
     if (Vars.HealthPos == 0) { // Esquerda
-        health_bar_pos = rect.Min.x - 4.
+        health_bar_pos = rect.Min.x - 4;
     }
     else { // Direita
-        health_bar_pos = rect.Max.x + 4.
+        health_bar_pos = rect.Max.x + 4;
     }
 
     DrawHealthBar(
@@ -1457,7 +1457,7 @@ void get_players() {
         health_multiplier,
         3.0f,
         isEnemyDead
-    ).
+    );
 }
                 // Defina os estilos de nome
 enum NameStyle {
@@ -1466,30 +1466,30 @@ enum NameStyle {
 };
 if (Vars.Name)
 {
-    auto pname = game_sdk->name(closestEnemy).
-    std::string names = "null".
+    auto pname = game_sdk->name(closestEnemy);
+    std::string names = "null";
     if (pname)
-        names = pname->toCPPString().
+        names = pname->toCPPString();
 
-    std::transform(names.begin(), names.end(), names.begin(), ::tolower).
-    std::string name = names.
+    std::transform(names.begin(), names.end(), names.begin(), ::tolower);
+    std::string name = names;
 
-    ImVec2 text_size = verdana_smol->CalcTextSizeA(8, FLT_MAX, 0, names.c_str()).
+    ImVec2 text_size = verdana_smol->CalcTextSizeA(8, FLT_MAX, 0, names.c_str());
     ImVec2 name_pos = {
         rect.Min.x + (rect.GetWidth() / 2) - text_size.x / 2,
         rect.Min.y - 2 - text_size.y
-    }.
+    };
 
-    ImDrawList* draw = ImGui::GetForegroundDrawList().
+    ImDrawList* draw = ImGui::GetForegroundDrawList();
 
     // calcula retângulo de fundo
-    ImVec2 bg_min = name_pos - ImVec2(2, 2).
-    ImVec2 bg_max = name_pos + text_size + ImVec2(2, 2).
+    ImVec2 bg_min = name_pos - ImVec2(2, 2);
+    ImVec2 bg_max = name_pos + text_size + ImVec2(2, 2);
 
     // só desenha retângulo quando for "Com Sombra"
     if (Vars.NameStyle == COM_SOMBRA)
     {
-        draw->AddRectFilled(bg_min, bg_max, ImColor(0, 0, 0, 150), 3.0f).
+        draw->AddRectFilled(bg_min, bg_max, ImColor(0, 0, 0, 150), 3.0f);
     }
 
     draw->AddText(
@@ -1498,203 +1498,203 @@ if (Vars.Name)
         name_pos,
         ImColor(nameColor),
         name.c_str()
-    ).
+    );
 }
 
                 if (Vars.Distance) {
-                    std::string distancestr = fmt::format(oxorany("{}M"), static_cast<int>(distance)).
+                    std::string distancestr = fmt::format(oxorany("{}M"), static_cast<int>(distance));
                     ImVec2 distance_pos = {
                         rect.Max.x + 4,
-                        rect.Min.y}.
-                    AddText(verdana_smol, 8, false, false, distance_pos, ImColor(distanceColor), distancestr.c_str()).
+                        rect.Min.y};
+                    AddText(verdana_smol, 8, false, false, distance_pos, ImColor(distanceColor), distancestr.c_str());
                 }
 
 
                 if (Vars.skeleton) {
-                    DrawSkeleton(closestEnemy, draw_list).
+                    DrawSkeleton(closestEnemy, draw_list);
                 }
             }
 
             if (Vars.OOF) {
-                disp.width = ImGui::GetIO().DisplaySize.x.
-                disp.height = ImGui::GetIO().DisplaySize.y.
+                disp.width = ImGui::GetIO().DisplaySize.x;
+                disp.height = ImGui::GetIO().DisplaySize.y;
                 if ((pos_3.x < 0 || pos_3.x > disp.width) || (pos_3.y < 0 || pos_3.y > disp.height) || !w2sc) {
-                    constexpr int maxpixels = 150.
-                    int pixels = maxpixels.
+                    constexpr int maxpixels = 150;
+                    int pixels = maxpixels;
                     if (w2sc) {
                         if (pos_3.x < 0)
-                            pixels = clamp((int)-pos_3.x, 0, (int)maxpixels).
+                            pixels = clamp((int)-pos_3.x, 0, (int)maxpixels);
                         if (pos_3.y < 0)
-                            pixels = clamp((int)-pos_3.y, 0, (int)maxpixels).
+                            pixels = clamp((int)-pos_3.y, 0, (int)maxpixels);
 
                         if (pos_3.x > disp.width)
-                            pixels = clamp((int)pos_3.x - (int)disp.width, 0, (int)maxpixels).
+                            pixels = clamp((int)pos_3.x - (int)disp.width, 0, (int)maxpixels);
                         if (pos_3.y > disp.height)
-                            pixels = clamp((int)pos_3.y - (int)disp.height, 0, (int)maxpixels).
+                            pixels = clamp((int)pos_3.y - (int)disp.height, 0, (int)maxpixels);
                     }
 
-                    float opacity = (float)pixels / (float)maxpixels.
+                    float opacity = (float)pixels / (float)maxpixels;
 
-                    float size = 3.5f.
-                    Vector3 viewdir = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera())).
-                    Vector3 targetdir = Vector3::Normalized(pos - viewpos).
+                    float size = 3.5f;
+                    Vector3 viewdir = game_sdk->GetForward(game_sdk->Component_GetTransform(game_sdk->get_camera()));
+                    Vector3 targetdir = Vector3::Normalized(pos - viewpos);
 
-                    float viewangle = atan2(viewdir.z, viewdir.x) * Rad2Deg.
-                    float targetangle = atan2(targetdir.z, targetdir.x) * Rad2Deg.
+                    float viewangle = atan2(viewdir.z, viewdir.x) * Rad2Deg;
+                    float targetangle = atan2(targetdir.z, targetdir.x) * Rad2Deg;
 
                     if (viewangle < 0)
-                        viewangle += 360.
+                        viewangle += 360;
                     if (targetangle < 0)
-                        targetangle += 360.
+                        targetangle += 360;
 
-                    float angle = targetangle - viewangle.
+                    float angle = targetangle - viewangle;
 
                     while (angle < 0)
-                        angle += 360.
+                        angle += 360;
                     while (angle > 360)
-                        angle -= 360.
+                        angle -= 360;
 
-                    angle = 360 - angle.
-                    angle -= 90.
+                    angle = 360 - angle;
+                    angle -= 90;
                     OtFovV1(ImGui::GetIO().DisplaySize.x / 2, ImGui::GetIO().DisplaySize.y / 2, 90 + distance * 2,
                             angle - size,
                             angle + size,
-                            ImColor(1.f, 1.f, 1.f, 1.f * opacity), 1).
+                            ImColor(1.f, 1.f, 1.f, 1.f * opacity), 1);
                 }
             }
         }
 
 
 if (Vars.counts) {
-    ImDrawList *draw_list = ImGui::GetBackgroundDrawList().
-    ImVec2 numberPosition(ImGui::GetIO().DisplaySize.x / 2.0f, 12).
-    std::string countText = "PLAYERS: " + std::to_string(numberOfPlayersAround).
-    ImVec2 textSize = verdana_smol->CalcTextSizeA(25.0f, FLT_MAX, 0, countText.c_str()).
+    ImDrawList *draw_list = ImGui::GetBackgroundDrawList();
+    ImVec2 numberPosition(ImGui::GetIO().DisplaySize.x / 2.0f, 12);
+    std::string countText = "PLAYERS: " + std::to_string(numberOfPlayersAround);
+    ImVec2 textSize = verdana_smol->CalcTextSizeA(25.0f, FLT_MAX, 0, countText.c_str());
     ImVec2 textPos(
         numberPosition.x - textSize.x / 2.0f,
         numberPosition.y
-    ).
+    );
 
-    draw_list->AddText(verdana_smol, 25.0f, textPos, ImColor(255, 255, 255, 255), countText.c_str()).
+    draw_list->AddText(verdana_smol, 25.0f, textPos, ImColor(255, 255, 255, 255), countText.c_str());
 }
 
     } catch (...) {
-        return.
+        return;
     }
 }
 
 void RunTelekill() {
     if (!istelekill)
-        return.
+        return;
 
-    void *match = game_sdk->Curent_Match().
-    if (!match) return.
+    void *match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void *local = game_sdk->GetLocalPlayer(match).
-    if (!local || !game_sdk->Component_GetTransform(local)) return.
+    void *local = game_sdk->GetLocalPlayer(match);
+    if (!local || !game_sdk->Component_GetTransform(local)) return;
 
-    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120).
-    if (!players || !players->getValues()) return.
+    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120);
+    if (!players || !players->getValues()) return;
 
-    void *localTF = game_sdk->Component_GetTransform(local).
-    Vector3 localPos = game_sdk->get_position(localTF).
-    Vector3 forward = game_sdk->GetForward(localTF).
+    void *localTF = game_sdk->Component_GetTransform(local);
+    Vector3 localPos = game_sdk->get_position(localTF);
+    Vector3 forward = game_sdk->GetForward(localTF);
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void *enemy = players->getValues()[i].
-        if (!enemy || enemy == local) continue.
-        if (!game_sdk->Component_GetTransform(enemy)) continue.
-        if (!game_sdk->get_MaxHP(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
-        if (game_sdk->GetHp(enemy) <= 0) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
+        void *enemy = players->getValues()[i];
+        if (!enemy || enemy == local) continue;
+        if (!game_sdk->Component_GetTransform(enemy)) continue;
+        if (!game_sdk->get_MaxHP(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
+        if (game_sdk->GetHp(enemy) <= 0) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
 
-        void *enemyTF = game_sdk->Component_GetTransform(enemy).
-        Vector3 enemyPos = game_sdk->get_position(enemyTF).
-        float distance = Vector3::Distance(localPos, enemyPos).
+        void *enemyTF = game_sdk->Component_GetTransform(enemy);
+        Vector3 enemyPos = game_sdk->get_position(enemyTF);
+        float distance = Vector3::Distance(localPos, enemyPos);
 
         if (distance > 8.0f)
-            continue.
+            continue;
 
-        Vector3 stableFront = localPos + forward * 1.2f.
-        stableFront.y = localPos.y.
+        Vector3 stableFront = localPos + forward * 1.2f;
+        stableFront.y = localPos.y;
 
-        tanghinh::Transform_SetPosition(enemyTF, Vvector3(stableFront.x, stableFront.y, stableFront.z)).
+        tanghinh::Transform_SetPosition(enemyTF, Vvector3(stableFront.x, stableFront.y, stableFront.z));
     }
 }
 
 void RunUpPlayer() {
     if (!isfly)
-        return.
+        return;
 
-    void *match = game_sdk->Curent_Match().
-    if (!match) return.
+    void *match = game_sdk->Curent_Match();
+    if (!match) return;
 
-    void *local = game_sdk->GetLocalPlayer(match).
-    if (!local || !game_sdk->Component_GetTransform(local)) return.
+    void *local = game_sdk->GetLocalPlayer(match);
+    if (!local || !game_sdk->Component_GetTransform(local)) return;
 
-    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120).
-    if (!players || !players->getValues()) return.
+    Dictionary<uint8_t *, void **> *players = *(Dictionary<uint8_t *, void **> **)((long)match + 0x120);
+    if (!players || !players->getValues()) return;
 
     for (int i = 0; i < players->getNumValues(); i++) {
-        void *enemy = players->getValues()[i].
-        if (!enemy || enemy == local) continue.
-        if (!game_sdk->Component_GetTransform(enemy)) continue.
-        if (!game_sdk->get_MaxHP(enemy)) continue.
-        if (game_sdk->get_IsDieing(enemy)) continue.
-        if (game_sdk->GetHp(enemy) <= 0) continue.
-        if (game_sdk->get_isLocalTeam(enemy)) continue.
+        void *enemy = players->getValues()[i];
+        if (!enemy || enemy == local) continue;
+        if (!game_sdk->Component_GetTransform(enemy)) continue;
+        if (!game_sdk->get_MaxHP(enemy)) continue;
+        if (game_sdk->get_IsDieing(enemy)) continue;
+        if (game_sdk->GetHp(enemy) <= 0) continue;
+        if (game_sdk->get_isLocalTeam(enemy)) continue;
 
-        void *enemyTF = game_sdk->Component_GetTransform(enemy).
-        void *localTF = game_sdk->Component_GetTransform(local).
-        if (!enemyTF || !localTF) continue.
+        void *enemyTF = game_sdk->Component_GetTransform(enemy);
+        void *localTF = game_sdk->Component_GetTransform(local);
+        if (!enemyTF || !localTF) continue;
 
-        Vector3 enemyPos = game_sdk->get_position(enemyTF).
-        Vector3 localPos = game_sdk->get_position(localTF).
-        float distance = Vector3::Distance(localPos, enemyPos).
+        Vector3 enemyPos = game_sdk->get_position(enemyTF);
+        Vector3 localPos = game_sdk->get_position(localTF);
+        float distance = Vector3::Distance(localPos, enemyPos);
 
-        float groundY = enemyPos.y.
-        float targetY = groundY + 5.7f.
+        float groundY = enemyPos.y;
+        float targetY = groundY + 5.7f;
 
-        float step = 0.90f.
+        float step = 0.90f;
 
         if (enemyPos.y < targetY - 0.1f)
-            enemyPos.y += step.
+            enemyPos.y += step;
 
-        tanghinh::Transform_SetPosition(enemyTF, Vvector3(enemyPos.x, enemyPos.y, enemyPos.z)).
+        tanghinh::Transform_SetPosition(enemyTF, Vvector3(enemyPos.x, enemyPos.y, enemyPos.z));
     }
 }
 
 void aimbot()
 {
-    ImVec2 center = ImVec2(ImGui::GetIO().DisplaySize.x / 2, ImGui::GetIO().DisplaySize.y / 2).
+    ImVec2 center = ImVec2(ImGui::GetIO().DisplaySize.x / 2, ImGui::GetIO().DisplaySize.y / 2);
     if (!Vars.Aimbot)
-        return.
+        return;
 
-    ImDrawList *draw_list = ImGui::GetBackgroundDrawList().
+    ImDrawList *draw_list = ImGui::GetBackgroundDrawList();
     if (!draw_list)
-        return.
+        return;
 
-    void *Match = game_sdk->Curent_Match().
+    void *Match = game_sdk->Curent_Match();
     if (!Match)
-        return.
+        return;
 
     if (Vars.isAimFov)
     {
-        ImColor whiteColor = ImColor(1.0f, 1.0f, 1.0f, 0.7f).
-        float thinThickness = 0.8f.
+        ImColor whiteColor = ImColor(1.0f, 1.0f, 1.0f, 0.7f);
+        float thinThickness = 0.8f;
 
-        draw_list->AddCircle(center, Vars.AimFov, whiteColor, 100, thinThickness).
+        draw_list->AddCircle(center, Vars.AimFov, whiteColor, 100, thinThickness);
 
     }
 
-    void *LocalPlayer = game_sdk->GetLocalPlayer(Match).
+    void *LocalPlayer = game_sdk->GetLocalPlayer(Match);
     if (!LocalPlayer)
-        return.
+        return;
 
-    void *playertarget = GetClosestEnemy().
+    void *playertarget = GetClosestEnemy();
     if (!playertarget)
-        return.
+        return;
 
 
 }
@@ -1702,18 +1702,18 @@ void aimbot()
 void draw_watermark()
 {
     // استخدام النص مباشرة داخل oxorany لتجنب أخطاء التجميع
-    std::string claw = oxorany("Copyright : OSM DOX").
+    std::string claw = oxorany("Copyright : OSM DOX");
 
     // تصغير حجم الخط (تم ضبطه على 14 ليكون أنعم)
-    float font_size = 14.0f.
+    float font_size = 14.0f;
 
     // الموقع: أعلى الشاشة في المنتصف (مثل الصورة تماماً)
-    ImVec2 text_size = verdana_smol->CalcTextSizeA(font_size, FLT_MAX, 0, claw.c_str()).
-    ImVec2 text_pos((ImGui::GetIO().DisplaySize.x - text_size.x) / 2, 30).
+    ImVec2 text_size = verdana_smol->CalcTextSizeA(font_size, FLT_MAX, 0, claw.c_str());
+    ImVec2 text_pos((ImGui::GetIO().DisplaySize.x - text_size.x) / 2, 30);
 
     // لون أحمر ثابت
-    ImColor red = ImColor(255, 0, 0, 255).
+    ImColor red = ImColor(255, 0, 0, 255);
 
     // رسم النص فقط (بدون ظل وبدون خط سفلي)
-    AddText(verdana_smol, font_size, false, false, text_pos, red, claw).
+    AddText(verdana_smol, font_size, false, false, text_pos, red, claw);
 }
