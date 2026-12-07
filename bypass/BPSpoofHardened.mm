@@ -1,4 +1,4 @@
-// BPSpoofHardened.m — enhanced spoofing layer
+// BPSpoofHardened.mm — enhanced spoofing layer
 #import "BPSpoof.h"
 #import "fishhook.h"
 #import <CommonCrypto/CommonCrypto.h>
