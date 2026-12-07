@@ -32,12 +32,12 @@ $(TWEAK_NAME)_FILES = ImGuiDrawView.mm satooBY.mm \
 	$(wildcard KittyMemory/*.cpp) $(wildcard KittyMemory/*.mm) \
 	$(wildcard Soooto/*.m) \
 	$(wildcard API/APIClient.h) $(wildcard API/libAPIClient.a) \
-	bypass/bypass.m \
-	bypass/BPEngineHardened.m \
-	bypass/BPPACBypass.m \
-	bypass/BPBypassCoordinator.m \
+	bypass/bypass.mm \
+	bypass/BPEngineHardened.mm \
+	bypass/BPPACBypass.mm \
+	bypass/BPBypassCoordinator.mm \
 	bypass/fishhook.c \
-	bypass/BPSpoofHardened.m
+	bypass/BPSpoofHardened.mm
 
 $(TWEAK_NAME)_FRAMEWORKS += UIKit Foundation SystemConfiguration SafariServices AudioToolbox Accelerate
 
