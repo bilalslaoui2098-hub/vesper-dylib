@@ -13,9 +13,19 @@ typedef NS_OPTIONS(NSUInteger, BPFeatureFlags) {
     BPFeatureAimModifiers = 1 << 4,
     BPFeatureHealing = 1 << 5,
     BPFeatureAntiDebug = 1 << 6,
+    BPFeatureAntiJailbreak = 1 << 7,
+    BPFeatureFileRedirect = 1 << 8,
+    BPFeatureHashSpoof = 1 << 9,
+    BPFeatureDyldHiding = 1 << 10,
 };
 
-@interface BPBypassCoordinator : NSObject
+@interface BPBypassCoordinator : NSObject {
+    BPEngineHardened *_engine;
+    NSMutableDictionary *_patchRecords;
+    BOOL _initialized;
+    BPFeatureFlags _activeFeatures;
+    dispatch_once_t _interposeOnce;
+}
 + (instancetype)shared;
 - (BOOL)initializeWithFlags:(BPFeatureFlags)flags error:(NSError **)error;
 - (void)applyGodMode;
@@ -25,7 +35,28 @@ typedef NS_OPTIONS(NSUInteger, BPFeatureFlags) {
 - (void)applyAimModifiers;
 - (void)applyHealing;
 - (void)applyAntiDebugHooks;
+- (void)applyAntiJailbreakHooks;
+- (void)applyDyldHidingHooks;
+- (void)applyObjCSwizzles;
 @end
+
+#import <Foundation/Foundation.h>
+#import "BPEngineHardened.h"
+#import "BPPACBypass.h"
+#import "BPOffsets.h"
+#import "BPSpoof.h"
+
+typedef NS_OPTIONS(NSUInteger, BPFeatureFlags) {
+    BPFeatureGodMode = 1 << 0,
+    BPFeatureAliveState = 1 << 1,
+    BPFeatureVehicleGod = 1 << 2,
+    BPFeatureAntiCheatSilence = 1 << 3,
+    BPFeatureAimModifiers = 1 << 4,
+    BPFeatureHealing = 1 << 5,
+    BPFeatureAntiDebug = 1 << 6,
+};
+
+
 // BPBypassCoordinator.h â€” C++ coordinator interface (compatible with C++, ObjC++)
 #pragma once
 
@@ -73,3 +104,4 @@ extern "C" int bp_redirect_open(const char *path, int oflag, ...);
 extern "C" FILE *bp_redirect_fopen(const char *path, const char *mode);
 extern "C" int bp_redirect_stat(const char *path, struct stat *buf);
 extern "C" int bp_redirect_access(const char *path, int amode);
+
