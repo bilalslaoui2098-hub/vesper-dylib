@@ -57,7 +57,7 @@ $(TWEAK_NAME)_CCFLAGS += \
 
 # Source files
 #
-# bypass/bypass.mm is intentionally excluded because it contains
+# m is intentionally excluded because it contains
 # a standalone main() and dlopen() executable entry point.
 $(TWEAK_NAME)_FILES = \
 	ImGuiDrawView.mm \
@@ -71,11 +71,11 @@ $(TWEAK_NAME)_FILES = \
 	$(wildcard KittyMemory/*.cpp) \
 	$(wildcard KittyMemory/*.mm) \
 	$(wildcard Soooto/*.m) \
-	bypass/BPEngineHardened.mm \
-	bypass/BPPACBypass.mm \
+	m \
+	m \
 	 \
-	bypass/fishhook.c \
-	bypass/BPSpoofHardened.mm
+	\
+	m
 
 # Frameworks
 $(TWEAK_NAME)_FRAMEWORKS = \
@@ -112,4 +112,5 @@ $(TWEAK_NAME)_CCFLAGS += \
 	-Wno-deprecated-declarations
 
 include $(THEOS)/makefiles/tweak.mk
+
 
