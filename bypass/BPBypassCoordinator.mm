@@ -30,6 +30,8 @@ static const char *bp_dyld_get_image_name(uint32_t index);
 static const struct mach_header_64 *bp_dyld_get_image_header(uint32_t index);
 static uint32_t bp_dyld_image_count(void);
 
+@implementation BPBypassCoordinator
+
 // MARK: - Initialization
 
 + (instancetype)shared {
@@ -164,3 +166,4 @@ static uint32_t bp_dyld_image_count(void);
     return [_engine patchSig:sig bytes:bytes size:size];
 }
 ...
+
