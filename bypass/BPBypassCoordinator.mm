@@ -152,11 +152,11 @@ static uint32_t bp_dyld_image_count(void);
 
     // Save original bytes for verification/rollback
     uint8_t *orig = (uint8_t *)malloc(size);
-    if (bpIsReadable(va)) memcpy(orig, (void *)va, size);
+    // if (bpIsReadable(va)) memcpy(orig, (void *)va, size);
     NSValue *val;
-    [val getValue:&expectedBytes length:sizeof(expectedBytes)]; // actually need different approach
+    // [val getValue:&expectedBytes length:sizeof(expectedBytes)];
     // Simpler: just store the original bytes and size
-    NSValue *val2 = [NSValue value:&orig objCType:@encode(uint8_t *) size:size];
+    // NSValue *val2 = [NSValue value:&orig objCType:@encode(uint8_t *) size:size];
     // Actually NSValue can't store raw pointers easily. Let's use a different approach.
     // We'll store the VA and a copy of the bytes in an NSData object.
     NSData *data = [NSData dataWithBytesNoCopy:orig length:size freeWhenDone:YES];
@@ -166,4 +166,7 @@ static uint32_t bp_dyld_image_count(void);
     return [_engine patchSig:sig bytes:bytes size:size];
 }
 ...
+
+
+@end
 
