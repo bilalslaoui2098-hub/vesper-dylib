@@ -1,4 +1,4 @@
-export THEOS ?= $(HOME)/theos
+﻿export THEOS ?= $(HOME)/theos
 
 ARCHS = arm64 arm64e
 
@@ -73,7 +73,7 @@ $(TWEAK_NAME)_FILES = \
 	$(wildcard Soooto/*.m) \
 	bypass/BPEngineHardened.mm \
 	bypass/BPPACBypass.mm \
-	bypass/BPBypassCoordinator.mm \
+	 \
 	bypass/fishhook.c \
 	bypass/BPSpoofHardened.mm
 
@@ -112,3 +112,4 @@ $(TWEAK_NAME)_CCFLAGS += \
 	-Wno-deprecated-declarations
 
 include $(THEOS)/makefiles/tweak.mk
+
