@@ -1,4 +1,32 @@
-// BPBypassCoordinator.h — C++ coordinator interface (compatible with C++, ObjC++)
+﻿
+#import <Foundation/Foundation.h>
+#import "BPEngineHardened.h"
+#import "BPPACBypass.h"
+#import "BPOffsets.h"
+#import "BPSpoof.h"
+
+typedef NS_OPTIONS(NSUInteger, BPFeatureFlags) {
+    BPFeatureGodMode = 1 << 0,
+    BPFeatureAliveState = 1 << 1,
+    BPFeatureVehicleGod = 1 << 2,
+    BPFeatureAntiCheatSilence = 1 << 3,
+    BPFeatureAimModifiers = 1 << 4,
+    BPFeatureHealing = 1 << 5,
+    BPFeatureAntiDebug = 1 << 6,
+};
+
+@interface BPBypassCoordinator : NSObject
++ (instancetype)shared;
+- (BOOL)initializeWithFlags:(BPFeatureFlags)flags error:(NSError **)error;
+- (void)applyGodMode;
+- (void)applyAliveState;
+- (void)applyVehicleGod;
+- (void)applyAntiCheatSilence;
+- (void)applyAimModifiers;
+- (void)applyHealing;
+- (void)applyAntiDebugHooks;
+@end
+// BPBypassCoordinator.h â€” C++ coordinator interface (compatible with C++, ObjC++)
 #pragma once
 
 #include <stdint.h>
