@@ -1,4 +1,4 @@
-// std::initializer_list support -*- C++ -*-
+﻿// std::initializer_list support -*- C++ -*-
 // Copyright (C) 2008-2017 Free Software Foundation, Inc.
 //
 // This file is part of GCC.
@@ -30,7 +30,7 @@
 # include <bits/c++0x_warning.h>
 #else // C++0x
 #pragma GCC visibility push(default)
-#include <bits/c++config.h>
+// #include <bits/c++config.h>
 namespace std
 {
   /// initializer_list
