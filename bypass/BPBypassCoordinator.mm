@@ -1,4 +1,4 @@
-// BPBypassCoordinator.mm
+﻿// BPBypassCoordinator.mm
 #import "BPBypassCoordinator.h"
 #import "BPEngineHardened.h"
 #import "BPPACBypass.h"
@@ -21,9 +21,9 @@
 static int bp_ptrace(int request, pid_t pid, caddr_t addr, int data);
 static int bp_sysctl(int *name, u_int namelen, void *oldp, size_t *oldlenp, void *newp, size_t newlen);
 static int bp_sysctlbyname(const char *name, void *oldp, size_t *oldlenp, void *newp, size_t newlen);
-static int bp_fork(void);
+int bp_fork(void);
 static int bp_task_for_pid(mach_port_name_t target, int pid, mach_port_name_t *t);
-static int bp_proc_pidinfo(int pid, int flavor, uint64_t arg, void *buffer, int buffersize);
+int bp_proc_pidinfo(int pid, int flavor, uint64_t arg, void *buffer, int buffersize);
 static void *bp_dlopen(const char *path, int mode);
 static void *bp_dlsym(void *handle, const char *symbol);
 static const char *bp_dyld_get_image_name(uint32_t index);
